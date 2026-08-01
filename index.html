@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>一起入殖门</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      color-scheme: dark;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #050507;
+      color: #f4f0e7;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 35% 48%, #17121d 0, #08080c 34%, #020203 72%);
+    }
+
+    main {
+      width: min(1040px, 92vw);
+      display: grid;
+      grid-template-columns: minmax(280px, 1.15fr) minmax(260px, .85fr);
+      gap: clamp(36px, 7vw, 90px);
+      align-items: center;
+      padding: 48px 0;
+    }
+
+    .door-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 560px;
+      isolation: isolate;
+    }
+
+    .door-wrap::before {
+      content: "";
+      position: absolute;
+      width: 88%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, #6b2447 0, #241220 29%, transparent 68%);
+      filter: blur(34px);
+      opacity: .45;
+      transition: opacity .35s, transform .35s;
+      z-index: -2;
+    }
+
+    .door {
+      position: relative;
+      width: min(390px, 76vw);
+      height: 530px;
+      overflow: hidden;
+      border: 2px solid #2b2730;
+      border-radius: 49% 49% 44% 44% / 18% 18% 46% 46%;
+      background:
+        radial-gradient(ellipse at center, #000 0 28%, #120812 48%, #36152a 61%, #09070b 74%);
+      box-shadow:
+        0 0 0 9px #0b0a0e,
+        0 0 0 11px #29242d,
+        0 35px 80px #000,
+        inset 0 0 65px #6d2046;
+    }
+
+    .void {
+      position: absolute;
+      inset: 10% 12%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, #000 0 42%, #090007 64%, #4c1738 78%, transparent 80%);
+      box-shadow: 0 0 55px #652448;
+      transform: scale(.82);
+      transition: transform .45s ease, filter .45s ease;
+    }
+
+    .panel {
+      position: absolute;
+      top: 0;
+      width: 50.5%;
+      height: 100%;
+      background:
+        repeating-radial-gradient(ellipse at center, transparent 0 34px, #19161d 36px, transparent 39px),
+        linear-gradient(90deg, #08080b, #17141b 65%, #07070a);
+      transition: transform .42s cubic-bezier(.65, 0, .35, 1);
+      box-shadow: inset 0 0 50px #000;
+      z-index: 2;
+    }
+
+    .panel.left {
+      left: 0;
+      transform-origin: left center;
+      border-right: 1px solid #3e3342;
+    }
+
+    .panel.right {
+      right: 0;
+      transform-origin: right center;
+      border-left: 1px solid #050506;
+      background-position: 14px 0, 0 0;
+    }
+
+    .door.open .left { transform: translateX(-92%) scaleX(.14); }
+    .door.open .right { transform: translateX(92%) scaleX(.14); }
+    .door.open .void { transform: scale(1.08); filter: brightness(1.45); }
+    .door-wrap:has(.door.open)::before { opacity: .92; transform: scale(1.13); }
+
+    .content { max-width: 390px; }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: #b780a0;
+      font-size: 13px;
+      letter-spacing: .32em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(44px, 7vw, 78px);
+      line-height: .98;
+      letter-spacing: -.06em;
+    }
+
+    .intro {
+      margin: 25px 0 30px;
+      color: #a9a4ae;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    button {
+      width: 100%;
+      border: 1px solid #5c3b50;
+      border-radius: 999px;
+      padding: 16px 24px;
+      background: #eee8df;
+      color: #100c10;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .15s, background .15s;
+    }
+
+    button:hover { background: #fff; transform: translateY(-2px); }
+    button:active { transform: translateY(1px) scale(.985); }
+    button:focus-visible { outline: 3px solid #b65384; outline-offset: 4px; }
+
+    .result {
+      min-height: 28px;
+      margin: 18px 0 0;
+      color: #dba2c2;
+      font-weight: 700;
+    }
+
+    .counter {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid #29252d;
+      color: #827c87;
+    }
+
+    #count { color: #f4f0e7; font-size: 30px; font-weight: 700; }
+
+    @media (max-width: 760px) {
+      main { grid-template-columns: 1fr; text-align: center; padding: 24px 0 50px; }
+      .door-wrap { min-height: 470px; }
+      .door { height: 440px; width: min(325px, 76vw); }
+      .content { margin: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="door-wrap" aria-label="紧闭的深渊之门">
+      <div class="door" id="door">
+        <div class="void"></div>
+        <div class="panel left"></div>
+        <div class="panel right"></div>
+      </div>
+    </section>
+
+    <section class="content">
+      <p class="eyebrow">THE ABYSS AWAITS</p>
+      <h1>一起<br>入殖门</h1>
+      <p class="intro">门后没有答案，只有更深的回声。轻触下方按钮，让紧闭的深渊为你短暂张开。</p>
+      <button id="enterButton" type="button">开启入殖门</button>
+      <p class="result" id="result" role="status" aria-live="polite"></p>
+      <div class="counter">
+        <span>入殖门次数</span>
+        <strong id="count">0</strong>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const door = document.getElementById('door');
+    const button = document.getElementById('enterButton');
+    const result = document.getElementById('result');
+    const countDisplay = document.getElementById('count');
+
+    let count = 0;
+    let closeTimer;
+
+    button.addEventListener('click', () => {
+      count += 1;
+      countDisplay.textContent = count;
+      result.textContent = '已经成功入殖门';
+      door.classList.add('open');
+
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        door.classList.remove('open');
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
